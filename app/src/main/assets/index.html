@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZVIX</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#e01020;--bg:#08080a;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--txt:#fff;--mut:#8a8a95;--r:16px;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Tajawal',system-ui,sans-serif;font-size:calc(15px * var(--fs));overflow:hidden;user-select:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 60% at 85% -12%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),radial-gradient(90% 55% at 5% 112%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 62%)}
+.logo{width:100%;height:100%;display:block}
+#splash{position:fixed;inset:0;z-index:99;background:#08080a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s,visibility .45s}
+#splash.gone{opacity:0;visibility:hidden}
+#splash .box{width:118px;height:118px;border-radius:28px;overflow:hidden;border:1px solid rgba(224,16,32,.5);background:#0d0d12;animation:pop .9s cubic-bezier(.2,1.2,.3,1) both;box-shadow:0 0 60px rgba(224,16,32,.35)}
+#splash h1{margin:0;font-size:26px;letter-spacing:8px;font-weight:800}
+#splash p{margin:0;color:var(--mut);font-size:12px;letter-spacing:2px}
+#splash .bar{width:130px;height:3px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+#splash .bar i{display:block;height:100%;width:5%;background:var(--accent);animation:load 1.5s ease forwards}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes load{to{width:100%}}
+header{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}
+header .box{width:42px;height:42px;border-radius:13px;overflow:hidden;border:1px solid rgba(224,16,32,.5);background:#0d0d12;flex:0 0 auto}
+header .t{flex:1}
+header .t b{display:block;font-size:17px;letter-spacing:.5px}
+header .t span{font-size:11px;color:var(--mut)}
+.pill{font-size:11px;color:color-mix(in srgb,var(--accent) 65%,#fff);background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:5px 10px;border-radius:99px}
+main{height:calc(100% - 132px);overflow-y:auto;padding:4px 16px 24px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.page{display:none;animation:fade .25s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{border-radius:20px;padding:16px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),rgba(20,20,26,.6));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.hero b{display:block;font-size:15px;margin-bottom:6px}
+.hero p{margin:0;font-size:12px;line-height:1.75;color:#b7b7c2}
+.hero .row{display:flex;gap:8px;margin-top:12px}
+.btn{border:none;font-family:inherit;font-size:13px;font-weight:700;border-radius:12px;padding:12px 14px;color:#fff;background:var(--accent);cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt)}
+.lbl{font-size:11px;color:var(--mut);margin:0 2px 9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;cursor:pointer;transition:transform .14s,border-color .2s}
+.tile:active{transform:scale(.965);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.tile .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin-bottom:9px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:color-mix(in srgb,var(--accent) 60%,#fff)}
+.tile .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:13px}
+.tile span{font-size:11px;color:#84848f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:13px;font-weight:700}
+input[type=text],textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--txt);font-family:inherit;font-size:13px;outline:none;user-select:text}
+input[type=text]:focus,textarea:focus{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+textarea{resize:none;min-height:90px;line-height:1.7}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=file]{font-size:11px;color:var(--mut);width:100%}
+.chk{display:flex;align-items:center;gap:8px;font-size:12px;color:#c3c3cd;margin:7px 0}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.out{background:rgba(0,0,0,.4);border:1px dashed var(--line);border-radius:11px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;user-select:text}
+.out.ok{border-color:#22c55e;color:#7ee2a0}
+.out.bad{border-color:var(--accent);color:#ff9aa3}
+.meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.meta div{flex:1;background:rgba(255,255,255,.04);border-radius:10px;padding:9px;text-align:center;font-size:11px;color:var(--mut)}
+.meta div b{display:block;font-size:16px;color:var(--txt);margin-bottom:2px}
+#clock{font-size:44px;font-weight:800;text-align:center;letter-spacing:2px;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:11px;border:2px solid transparent;cursor:pointer}
+.sw.on{border-color:#fff}
+pre{background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:11px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all;user-select:text;margin:10px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:10px 8px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.07);background:rgba(10,10,13,.92);backdrop-filter:blur(14px)}
+nav a{flex:1;text-align:center;font-size:10px;color:#6e6e79;text-decoration:none;padding:4px 0;transition:color .2s}
+nav a svg{display:block;margin:0 auto 3px;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="box"><svg class="logo" viewBox="0 0 24 24"><path d="M12 3c3.6 0 6 2.4 6 5.6V15l1.6 3.2c.4.8-.2 1.8-1.1 1.8H5.5c-.9 0-1.5-1-1.1-1.8L6 15V8.6C6 5.4 8.4 3 12 3Z" fill="#1b1b22"/><path d="M6.4 10.6h11.2l.3 1.5H6.1z" fill="#e01020"/><path d="M7.2 13.2h9.6l-1 1.6H8.2z" fill="#e01020" opacity=".8"/><path d="M9 16.6h6l-.6 1.6H9.6z" fill="#2a2a33"/></svg></div>
+  <h1>ZVIX</h1><p>نسخة النينجا</p>
+  <div class="bar"><i></i></div>
+</div>
+
+<header>
+  <div class="box"><svg class="logo" viewBox="0 0 24 24"><path d="M12 3c3.6 0 6 2.4 6 5.6V15l1.6 3.2c.4.8-.2 1.8-1.1 1.8H5.5c-.9 0-1.5-1-1.1-1.8L6 15V8.6C6 5.4 8.4 3 12 3Z" fill="#1b1b22"/><path d="M6.4 10.6h11.2l.3 1.5H6.1z" fill="#e01020"/><path d="M7.2 13.2h9.6l-1 1.6H8.2z" fill="#e01020" opacity=".8"/><path d="M9 16.6h6l-.6 1.6H9.6z" fill="#2a2a33"/></svg></div>
+  <div class="t"><b>ZVIX</b><span>نسخة النينجا · v1.0</span></div>
+  <div class="pill" id="pill">جاهز</div>
+</header>
+
+<main>
+  <section class="page on" id="p-home">
+    <div class="hero">
+      <b>أهلاً بك في ZVIX</b>
+      <p>أدواتك + لوحة التفعيل والهاك في واجهة واحدة. فعّل مفتاحك من تبويب التفعيل.</p>
+      <div class="row">
+        <button class="btn" onclick="go('act')">تفعيل الآن</button>
+        <button class="btn ghost" onclick="go('tools')">الأدوات</button>
+      </div>
+    </div>
+    <p class="lbl">الأقسام</p>
+    <div class="grid">
+      <div class="tile" onclick="go('act')">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M15 7a4 4 0 10-3.5 4L4 18v2h3v-2h2v-2h2l1.5-1.5A4 4 0 0015 7z"/></svg></div>
+        <b>التفعيل</b><span>مفتاح + جهاز</span>
+      </div>
+      <div class="tile" onclick="askUrl()">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div>
+        <b>متصفح ZVIX</b><span>تصفح بسرعة</span>
+      </div>
+      <div class="tile" onclick="go('tools')">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8 3 3-2 2-2-2"/></svg></div>
+        <b>كلمات السر</b><span>توليد قوي</span>
+      </div>
+      <div class="tile" onclick="go('tools')">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h9M5 18h12"/></svg></div>
+        <b>أدوات نصية</b><span>عدّاد وترميز</span>
+      </div>
+      <div class="tile" onclick="go('act')">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></div>
+        <b>تحديثات</b><span>أحدث نسخة</span>
+      </div>
+      <div class="tile" onclick="go('settings')">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <b>الإعدادات</b><span>سيرفر وثيم</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p-act">
+    <div class="card">
+      <h3>تفعيل الترخيص</h3>
+      <input type="text" id="keyIn" placeholder="ZVIX-XXXXXXXX" style="font-family:ui-monospace,monospace">
+      <div class="meta">
+        <div><button class="btn" style="width:100%" onclick="activate()">تفعيل</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="copyHwid()">نسخ معرّف الجهاز</button></div>
+      </div>
+      <div class="out" id="actOut">— غير مفعّل —</div>
+    </div>
+
+    <div class="card">
+      <h3>التحديثات</h3>
+      <div class="meta">
+        <div><button class="btn ghost" style="width:100%" onclick="checkUpd()">فحص</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="getLatest()">أحدث نسخة</button></div>
+      </div>
+      <div id="updOut" style="font-size:12px;color:var(--mut);margin-top:10px">—</div>
+    </div>
+
+    <div class="card">
+      <h3>تحليل APK بالذكاء الاصطناعي</h3>
+      <input type="file" id="apk" accept=".apk,application/vnd.android.package-archive">
+      <div class="meta"><div><button class="btn" style="width:100%" onclick="analyze()">تحليل الملف</button></div></div>
+      <pre id="rep">— لا يوجد تحليل —</pre>
+    </div>
+  </section>
+
+  <section class="page" id="p-tools">
+    <div class="card">
+      <h3>مولّد كلمات السر</h3>
+      <div class="out" id="pwOut">— اضغط توليد —</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--mut)">الطول: <b id="lenV" style="color:var(--txt)">16</b></div>
+      <input type="range" id="len" min="8" max="40" value="16" oninput="lenV.textContent=this.value">
+      <label class="chk"><input type="checkbox" id="oL" checked> حروف صغيرة</label>
+      <label class="chk"><input type="checkbox" id="oU" checked> حروف كبيرة</label>
+      <label class="chk"><input type="checkbox" id="oN" checked> أرقام</label>
+      <label class="chk"><input type="checkbox" id="oS"> رموز</label>
+      <div class="meta">
+        <div><button class="btn" style="width:100%" onclick="genPw()">توليد</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="copyEl('pwOut')">نسخ</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>أدوات نصية</h3>
+      <textarea id="txt" placeholder="اكتب أو الصق النص هنا..." oninput="count()"></textarea>
+      <div class="meta"><div><b id="cW">0</b>كلمات</div><div><b id="cC">0</b>حروف</div><div><b id="cL">0</b>أسطر</div></div>
+      <div class="meta">
+        <div><button class="btn ghost" style="width:100%" onclick="toCase('u')">كبير</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="toCase('l')">صغير</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="b64(1)">ترميز</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="b64(0)">فك ترميز</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>مؤقت التركيز</h3>
+      <div id="clock">25:00</div>
+      <div class="meta">
+        <div><button class="btn" style="width:100%" id="tBtn" onclick="toggleTimer()">تشغيل</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="resetTimer()">تصفير</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p-settings">
+    <div class="card">
+      <h3>عنوان السيرفر</h3>
+      <input type="text" id="srv" placeholder="https://your-panel.onrender.com">
+      <div class="meta">
+        <div><button class="btn" style="width:100%" onclick="saveSrv()">حفظ</button></div>
+        <div><button class="btn ghost" style="width:100%" onclick="testSrv()">اختبار</button></div>
+      </div>
+      <div id="srvOut" style="font-size:12px;color:var(--mut);margin-top:10px">—</div>
+    </div>
+    <div class="card"><h3>لون الثيم</h3><div class="swatches" id="sw"></div></div>
+    <div class="card">
+      <h3>السلوك</h3>
+      <label class="chk"><input type="checkbox" id="sHap" checked onchange="save()"> اهتزاز عند الضغط</label>
+      <div style="margin-top:12px;font-size:12px;color:var(--mut)">حجم الخط: <b id="fsV" style="color:var(--txt)">100%</b></div>
+      <input type="range" id="fs" min="85" max="125" value="100" oninput="setFs(this.value)">
+    </div>
+    <div class="card"><h3>بيانات</h3>
+      <button class="btn ghost" style="width:100%" onclick="wipe()">تصفير كل الإعدادات</button>
+    </div>
+    <div class="card" style="text-align:center;font-size:11px;color:var(--mut);line-height:2">
+      ZVIX v1.0 · com.zvix.app<br>
+      <span onclick="ZV.exit()" style="color:var(--accent)">إغلاق التطبيق</span>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <a href="#" class="on" data-p="home" onclick="go('home');return false"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</a>
+  <a href="#" data-p="act" onclick="go('act');return false"><svg viewBox="0 0 24 24"><path d="M15 7a4 4 0 10-3.5 4L4 18v2h3v-2h2v-2h2l1.5-1.5A4 4 0 0015 7z"/></svg>التفعيل</a>
+  <a href="#" data-p="tools" onclick="go('tools');return false"><svg viewBox="0 0 24 24"><path d="M14 6l4 4M4 20l6-6M13 4l7 7-9 9H4v-7z"/></svg>الأدوات</a>
+  <a href="#" data-p="settings" onclick="go('settings');return false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>الإعدادات</a>
+</nav>
+
+<script>
+const ACCENTS=['#e01020','#ff3b30','#00c2a8','#3b82f6','#a855f7','#f59e0b'];
+const S={accent:'#e01020',hap:true,fs:100,srv:''};
+function buzz(ms){ if(S.hap && window.ZV) try{ZV.vibrate(ms)}catch(e){} }
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('on');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  document.querySelector('main').scrollTop=0; buzz(8);
+}
+function apply(){
+  document.documentElement.style.setProperty('--accent',S.accent);
+  document.documentElement.style.setProperty('--fs',(S.fs/100).toFixed(2));
+  sHap.checked=S.hap; fs.value=S.fs; fsV.textContent=S.fs+'%'; srv.value=S.srv;
+  document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x.dataset.c===S.accent));
+}
+function save(){ S.hap=sHap.checked; localStorage.zvix=JSON.stringify(S); apply(); }
+function setFs(v){ S.fs=+v; localStorage.zvix=JSON.stringify(S); apply(); }
+function wipe(){ localStorage.removeItem('zvix'); location.reload(); }
+(function init(){
+  try{ Object.assign(S, JSON.parse(localStorage.zvix||'{}')); }catch(e){}
+  ACCENTS.forEach(c=>{
+    const d=document.createElement('div'); d.className='sw'; d.dataset.c=c; d.style.background=c;
+    d.onclick=()=>{ S.accent=c; localStorage.zvix=JSON.stringify(S); apply(); buzz(10); };
+    sw.appendChild(d);
+  });
+  apply();
+  setTimeout(()=>document.getElementById('splash').classList.add('gone'),1700);
+})();
+
+function base(){ return (S.srv||'').replace(/\/+$/,''); }
+async function api(path, opts){
+  const b = base();
+  if(!b) throw new Error('no-server');
+  return fetch(b + path, opts);
+}
+function saveSrv(){
+  S.srv = srv.value.trim();
+  localStorage.zvix=JSON.stringify(S);
+  srvOut.textContent = S.srv ? 'تم الحفظ' : 'فارغ';
+  buzz(10);
+}
+async function testSrv(){
+  srvOut.textContent = 'جاري الاختبار...';
+  try{
+    const r = await api('/api/health');
+    const j = await r.json();
+    srvOut.textContent = j.ok ? 'السيرفر يعمل — نسخة ' + (j.version||'?') : 'رد غير متوقع';
+    srvOut.style.color = j.ok ? '#7ee2a0' : '';
+  }catch(e){
+    srvOut.textContent = 'فشل الاتصال — تحقق من العنوان';
+    srvOut.style.color = '#ff9aa3';
+  }
+}
+function setOut(el, txt, ok){
+  el.textContent = txt;
+  el.classList.remove('ok','bad');
+  el.classList.add(ok ? 'ok' : 'bad');
+}
+function hwid(){ try{ return ZV.hwid(); }catch(e){ return 'WEB-DEMO'; } }
+function copyHwid(){
+  const h = hwid();
+  const ta=document.createElement('textarea'); ta.value=h; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toastMsg('تم نسخ المعرّف'); }catch(e){}
+  ta.remove(); buzz(10);
+}
+async function activate(){
+  const key = keyIn.value.trim();
+  if(!key){ setOut(actOut,'اكتب المفتاح أولاً',false); return; }
+  setOut(actOut,'جاري التحقق...',true);
+  try{
+    const r = await api('/api/client/validate', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ key, hwid: hwid() })
+    });
+    const j = await r.json();
+    if(j.valid){
+      setOut(actOut,'مفعّل · خطة '+j.plan+' · ينتهي '+(j.expires_at||'—'), true);
+      pill.textContent='مفعّل'; buzz(30);
+    } else {
+      const map={invalid:'مفتاح غير صالح',expired:'انتهت الصلاحية',hwid:'مربوط بجهاز آخر',missing:'بيانات ناقصة'};
+      setOut(actOut, map[j.reason]||'فشل التفعيل', false);
+      pill.textContent='غير مفعّل';
+    }
+  }catch(e){
+    setOut(actOut, e.message==='no-server' ? 'اضبط عنوان السيرفر في الإعدادات' : 'خطأ اتصال', false);
+  }
+}
+async function checkUpd(){
+  updOut.textContent='جاري الفحص...';
+  try{
+    const r = await api('/api/updates/check?version=1.0');
+    const j = await r.json();
+    updOut.textContent = j.update ? 'يتوفر تحديث ' + j.latest : 'أنت على أحدث نسخة';
+    if(j.update) updOut.innerHTML += ' — <span style="color:var(--accent)" onclick="getLatest()">تنزيل</span>';
+  }catch(e){ updOut.textContent='فشل الفحص'; }
+}
+async function getLatest(){
+  updOut.textContent='جاري الجلب...';
+  try{
+    const r = await api('/api/updates/latest');
+    if(!r.ok){ updOut.textContent='لا يوجد تحديث منشور'; return; }
+    const j = await r.json();
+    updOut.innerHTML = 'أحدث نسخة: ' + j.version + ' — <span style="color:var(--accent)" onclick="ZV.openExternal(\'' + j.url + '\')">تنزيل</span>';
+  }catch(e){ updOut.textContent='فشل'; }
+}
+async function analyze(){
+  const f = apk.files[0];
+  if(!f){ rep.textContent='اختر ملف APK أولاً'; return; }
+  rep.textContent='جاري الرفع والتحليل... قد يأخذ دقيقة';
+  const fd = new FormData();
+  fd.append('file', f);
+  try{
+    const r = await api('/api/ai/analyze', { method:'POST', body: fd });
+    const j = await r.json();
+    rep.textContent = JSON.stringify(j, null, 2);
+    buzz(20);
+  }catch(e){ rep.textContent = 'فشل التحليل: ' + e.message; }
+}
+
+function askUrl(){
+  buzz(10);
+  const u=prompt('عنوان الموقع (مثال: venice.ai)','');
+  if(!u) return;
+  let url=u.trim(); if(!/^https?:\/\//i.test(url)) url='https://'+url;
+  try{ ZV.openUrl(url); }catch(e){ location.href=url; }
+}
+function genPw(){
+  const pools=[];
+  if(oL.checked) pools.push('abcdefghijkmnopqrstuvwxyz');
+  if(oU.checked) pools.push('ABCDEFGHJKLMNPQRSTUVWXYZ');
+  if(oN.checked) pools.push('23456789');
+  if(oS.checked) pools.push('!@#$%^&*-_=+?');
+  if(!pools.length){ toastMsg('اختر نوع واحد على الأقل'); return; }
+  const all=pools.join(''), n=+len.value;
+  const buf=new Uint32Array(n); crypto.getRandomValues(buf);
+  let out=''; for(let i=0;i<n;i++) out+=all[buf[i]%all.length];
+  pwOut.textContent=out; buzz(12);
+}
+function count(){
+  const t=txt.value;
+  cW.textContent=(t.trim().match(/\S+/g)||[]).length;
+  cC.textContent=t.length;
+  cL.textContent=t?t.split(/\n/).length:0;
+}
+function toCase(m){ txt.value = m==='u'?txt.value.toUpperCase():txt.value.toLowerCase(); count(); buzz(8); }
+function b64(enc){
+  try{
+    txt.value = enc ? btoa(unescape(encodeURIComponent(txt.value)))
+                    : decodeURIComponent(escape(atob(txt.value.trim())));
+    count(); buzz(8);
+  }catch(e){ toastMsg('نص غير صالح'); }
+}
+function copyEl(id){
+  const t=document.getElementById(id).textContent;
+  if(!t||t.includes('اضغط')) return;
+  const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toastMsg('تم النسخ'); }catch(e){}
+  ta.remove(); buzz(10);
+}
+function toastMsg(m){ try{ ZV.toast(m); }catch(e){} }
+let left=1500, iv=null;
+function paint(){ clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'); }
+function toggleTimer(){
+  if(iv){ clearInterval(iv); iv=null; tBtn.textContent='تشغيل'; return; }
+  tBtn.textContent='إيقاف'; buzz(12);
+  iv=setInterval(()=>{
+    if(left<=0){ clearInterval(iv); iv=null; tBtn.textContent='تشغيل'; buzz(400); resetTimer(); return; }
+    left--; paint();
+  },1000);
+}
+function resetTimer(){ clearInterval(iv); iv=null; left=1500; paint(); tBtn.textContent='تشغيل'; }
+paint();
+</script>
+</body>
+</html>
